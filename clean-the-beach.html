@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dọn Sạch Bãi Biển · Clean the Beach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13335c;--aqua:#1fb5a8;--coral:#ff7a5c;--sand:#f0ddb1;--sand2:#e6cf9a;--ink:#0b1f3a;--txt:#e8f1f5;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--txt);font:400 1rem/1.5 "Be Vietnam Pro",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center;touch-action:manipulation}
+h1,h2{font-family:Lora,Georgia,serif;margin:0;line-height:1.15}
+.app{width:min(100%,430px);padding:1rem}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--aqua);letter-spacing:.04em}
+.lang{background:transparent;color:var(--txt);border:1px solid var(--aqua);border-radius:999px;padding:.25rem .8rem;font-weight:500;font-size:.8rem;font-family:inherit;cursor:pointer}
+h1{font-size:2.1rem;color:var(--sand);margin:.6rem 0 .4rem}
+.muted{color:#b8cbd6;font-size:.92rem}
+.panel{background:var(--sand);color:var(--ink);border-radius:14px;padding:1rem;margin-top:1rem;position:relative}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:14px;background:var(--aqua);border-radius:14px 14px 0 0;-webkit-mask:radial-gradient(circle 14px at 14px 14px,#0000 98%,#000) 0 0/28px 100%;mask:radial-gradient(circle 14px at 14px 14px,#0000 98%,#000) 0 0/28px 100%}
+.lab{font:600 .72rem "Be Vietnam Pro";letter-spacing:.06em;text-transform:uppercase}
+.good{color:#0b6b62}.bad{color:#b5321a}
+.row{display:flex;gap:.6rem;margin:.3rem 0 .8rem;font-size:1.6rem}
+.btn{display:block;width:100%;background:var(--coral);color:var(--ink);border:0;border-radius:12px;padding:.85rem;font:600 1rem "Be Vietnam Pro",sans-serif;cursor:pointer;margin-top:.6rem}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.hud{display:flex;justify-content:space-between;text-align:center}
+.hud div{flex:1}.hud span{display:block;font-size:.7rem;color:var(--aqua);text-transform:uppercase;letter-spacing:.06em}
+.hud b{font:700 1.7rem Lora,serif;color:var(--sand)}
+.bar{height:6px;background:var(--navy2);border-radius:9px;overflow:hidden;margin:.5rem 0}
+.bar i{display:block;height:100%;background:var(--aqua);width:100%}
+.field{position:relative;height:430px;background:linear-gradient(180deg,var(--sand) 0%,var(--sand2) 100%);border-radius:12px;overflow:hidden;border-top:14px solid var(--aqua)}
+.it{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;border:0;border-radius:50%;background:rgba(255,255,255,.55);font-size:30px;line-height:1;cursor:pointer;animation:pop .18s ease-out}
+.it:active{transform:scale(.9)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.fl{position:absolute;font:700 1.1rem Lora,serif;pointer-events:none;animation:up .6s forwards}
+@keyframes up{to{transform:translateY(-34px);opacity:0}}
+.badge{width:6.5rem;margin:.4rem auto;text-align:center;font-size:3.4rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;text-align:center;margin:.8rem 0}
+.stats b{display:block;font:700 1.4rem Lora,serif}.stats span{font-size:.72rem}
+.fact{background:#fff7e0;border-left:4px solid var(--aqua);border-radius:6px;padding:.6rem .8rem;font-size:.9rem;margin-top:.6rem}
+.center{text-align:center}.sc{font:700 3rem Lora,serif;line-height:1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.it,.fl{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><span id="sub"></span><button class="lang" id="lang" aria-label="Language">EN</button></div>
+
+<section id="s1">
+<h1 id="t1"></h1>
+<p class="muted" id="intro"></p>
+<div class="panel">
+<div class="lab good" id="r1"></div><div class="row">🥤 🛍️ 🍾 🥫</div>
+<div class="lab bad" id="r2"></div><div class="row">🦀 🐚 🐢</div>
+<p class="muted" style="color:#4b5c66;margin:0" id="rt"></p>
+<button class="btn" id="go"></button>
+</div>
+</section>
+
+<section id="s2" hidden>
+<div class="hud"><div><span id="hs"></span><b id="sc">0</b></div><div><span id="ht"></span><b id="tm">45</b></div><div><span id="hc"></span><b id="cb">0</b></div></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="field" id="field"></div>
+</section>
+
+<section id="s3" hidden>
+<div class="panel center">
+<div class="lab good" id="e0"></div>
+<div class="badge" id="bd" aria-hidden="true"></div>
+<h2 id="bn"></h2>
+<p class="muted" style="color:#4b5c66" id="bm"></p>
+<div class="lab" id="e1"></div><div class="sc" id="fs"></div><div class="bad lab" id="nb"></div>
+<div class="stats"><div><b id="a1"></b><span id="l1"></span></div><div><b id="a2"></b><span id="l2"></span></div><div><b id="a3"></b><span id="l3"></span></div></div>
+<div class="fact" style="text-align:left"><b id="fh"></b><div id="ft"></div></div>
+<button class="btn" id="again"></button>
+</div>
+</section>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var T={vi:{sub:"PHÚ QUỐC · 45 GIÂY",t1:"Dọn Sạch Bãi Biển",intro:"Rác nhựa đang dạt vào bãi cát. Nhặt thật nhanh, nhưng đừng làm phiền các loài sống ở đây.",r1:"Chạm để nhặt rác nhựa",r2:"Đừng chạm cua, vỏ sò, rùa",rt:"Nhặt đúng được 10 điểm. Chạm nhầm sinh vật biển bị trừ 15 điểm.",go:"Bắt đầu",hs:"Điểm",ht:"Giây",hc:"Chuỗi",e0:"Hết giờ",e1:"Điểm của bạn",l1:"Rác đã nhặt",l2:"Chạm nhầm",l3:"Rác trôi ra biển",fh:"Bạn có biết?",again:"Chơi lại",best:"Kỷ lục mới!",
+badges:[["🛡️","Người giữ biển","Một bãi biển sạch và an toàn cho mọi loài. Bạn làm rất tốt. Khi đến Phú Quốc, hãy mang rác của mình theo."],["🌿","Tình nguyện viên xanh","Bạn nhặt rác khá nhanh! Luyện thêm để bãi biển sạch hơn nữa, và nhớ bảo vệ biển khi đi du lịch."],["🌱","Người mới bắt đầu","Khởi đầu tốt! Chơi lại để nhặt nhanh hơn. Mỗi món rác bạn nhặt giúp biển Phú Quốc sạch hơn."]],
+facts:["Rác nhựa có thể tồn tại rất lâu trong biển, thường là hàng trăm năm.","Rùa biển có thể nhầm túi nhựa với sứa và ăn phải.","San hô là sinh vật sống. Rác và nước ô nhiễm có thể làm chúng yếu đi.","Mang theo chai nước và túi dùng nhiều lần giúp giảm rác nhựa ra biển.","Vỏ sò rỗng có thể là nơi trú ẩn của các sinh vật nhỏ trên bãi biển, nên hãy để chúng ở lại."]},
+en:{sub:"PHU QUOC · 45 SECONDS",t1:"Clean the Beach",intro:"Plastic trash is washing onto the sand. Collect it fast, but don't disturb the animals that live here.",r1:"Tap to collect trash",r2:"Don't tap crabs, shells or turtles",rt:"+10 for each piece of trash. −15 if you tap a sea animal.",go:"Start",hs:"Score",ht:"Time",hc:"Streak",e0:"Time's up",e1:"Your score",l1:"Trash collected",l2:"Wrong taps",l3:"Drifted to sea",fh:"Did you know?",again:"Play again",best:"New best!",
+badges:[["🛡️","Sea Guardian","A clean, safe beach for every creature. Great work! When you visit Phu Quoc, take your trash with you."],["🌿","Green Volunteer","You collect trash quickly! Keep practicing, and protect the sea when you travel."],["🌱","Beginner","A good start! Play again to collect faster. Every piece of trash you pick up helps keep Phu Quoc's sea clean."]],
+facts:["Plastic trash can stay in the sea for a very long time, often hundreds of years.","Sea turtles can mistake plastic bags for jellyfish and eat them.","Coral is a living animal. Trash and polluted water can weaken it.","Carrying a reusable bottle and bag helps cut plastic waste in the sea.","Empty seashells can shelter small creatures on the beach, so leave them there."]}};
+var lang="vi",run=false,score=0,left=45,combo=0,got=0,wrong=0,drift=0,best=0,sp=0,items=[],last=0;
+var TR=["🥤","🛍️","🍾","🥫"],AN=["🦀","🐚","🐢"];
+function ui(){
+ var d=T[lang];document.documentElement.lang=lang;
+ ["sub","t1","intro","r1","r2","rt","go","hs","ht","hc","e0","e1","l1","l2","l3","fh","again"].forEach(function(k){$(k).textContent=d[k]});
+ $("go").textContent=d.go;$("lang").textContent=lang==="vi"?"EN":"VI";
+}
+function show(n){["s1","s2","s3"].forEach(function(s,i){$(s).hidden=i!==n-1})}
+function start(){score=0;left=45;combo=0;got=0;wrong=0;drift=0;sp=0;items=[];$("field").innerHTML="";run=true;last=performance.now();hud();show(2);requestAnimationFrame(loop)}
+function hud(){$("sc").textContent=score;$("tm").textContent=Math.ceil(left);$("cb").textContent=combo;$("pb").style.width=(left/45*100)+"%"}
+function flash(x,y,t,c){var f=document.createElement("div");f.className="fl";f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";f.style.color=c;$("field").appendChild(f);setTimeout(function(){f.remove()},620)}
+function spawn(){
+ var f=$("field"),w=f.clientWidth,h=f.clientHeight,trash=Math.random()<.7;
+ var b=document.createElement("button");b.className="it";b.type="button";
+ b.textContent=trash?TR[Math.floor(Math.random()*TR.length)]:AN[Math.floor(Math.random()*AN.length)];
+ b.setAttribute("aria-label",trash?"trash":"sea animal");
+ var x=34+Math.random()*(w-68),y=34+Math.random()*(h-68);
+ b.style.left=x+"px";b.style.top=y+"px";
+ var it={el:b,trash:trash,ttl:Math.max(.9,1.9-(45-left)*.02)};
+ b.onpointerdown=function(e){e.preventDefault();if(!run||it.done)return;it.done=true;
+  if(trash){combo++;got++;score+=10;flash(x,y-20,"+10","#0b6b62")}
+  else{combo=0;wrong++;score-=15;flash(x,y-20,"−15","#b5321a")}
+  b.remove();hud()};
+ f.appendChild(b);items.push(it);
+}
+function loop(n){
+ if(!run)return;
+ var dt=Math.min(.1,(n-last)/1000);last=n;left-=dt;sp-=dt;
+ if(sp<=0){spawn();sp=Math.max(.32,.62-(45-left)*.007)}
+ for(var k=items.length-1;k>=0;k--){var it=items[k];if(it.done){items.splice(k,1);continue}
+  it.ttl-=dt;if(it.ttl<=0){if(it.trash){drift++;combo=0}it.el.remove();items.splice(k,1)}}
+ if(left<=0){left=0;hud();finish();return}
+ hud();requestAnimationFrame(loop);
+}
+function finish(){
+ run=false;var d=T[lang],i=score>=300?0:score>=150?1:2,b=d.badges[i];
+ $("bd").textContent=b[0];$("bn").textContent=b[1];$("bm").textContent=b[2];
+ $("fs").textContent=score;$("a1").textContent=got;$("a2").textContent=wrong;$("a3").textContent=drift;
+ var nb=score>best&&score>0;if(nb)best=score;$("nb").textContent=nb?d.best:"";
+ $("ft").textContent=d.facts[Math.floor(Math.random()*d.facts.length)];
+ show(3);
+}
+$("go").onclick=start;$("again").onclick=start;
+$("lang").onclick=function(){lang=lang==="vi"?"en":"vi";ui();if(!$("s3").hidden){var d=T[lang],i=score>=300?0:score>=150?1:2;$("bn").textContent=d.badges[i][1];$("bm").textContent=d.badges[i][2];$("ft").textContent=d.facts[0]}};
+ui();
+</script>
+</body>
+</html>
